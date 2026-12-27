@@ -898,7 +898,7 @@ index b7661a4..194121c 100644
 +  sdp_append(sdp, "a=rtpmap:102 H264/90000");
 +  sdp_append(sdp,
 +             "a=fmtp:102 level-asymmetry-allowed=0;packetization-mode=1;"
-+             "profile-level-id=42e01f;max-fs=3600;max-mbps=108000");
++             "profile-level-id=42e02a;max-fs=8160;max-mbps=489600");
 +  sdp_append(sdp, "a=rtcp-fb:102 goog-remb");
 +  sdp_append(sdp, "a=rtcp-fb:102 ccm fir");
 +  sdp_append(sdp, "a=rtcp-fb:102 nack");

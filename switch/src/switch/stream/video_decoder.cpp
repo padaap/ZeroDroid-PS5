@@ -1,3 +1,7 @@
+#ifdef ZD_PS5
+#include "startup.hpp"
+#include <cstdio>
+#endif
 #include "video_decoder.hpp"
 
 #include <cstdio>
@@ -81,6 +85,11 @@ bool VideoDecoder::ensure_texture(SDL_Renderer* renderer, int width,
                                  SDL_TEXTUREACCESS_STREAMING, width, height);
     width_ = width;
     height_ = height;
+#ifdef ZD_PS5
+    char size_text[32];
+    std::snprintf(size_text, sizeof size_text, "%dx%d", width, height);
+    zd::startup_log("resolucao recebida", size_text);
+#endif
     return texture_ != nullptr;
 }
 

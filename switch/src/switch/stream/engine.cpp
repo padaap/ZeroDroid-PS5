@@ -712,7 +712,7 @@ bool Engine::connect_gateway(const ZERODROID::StreamSessionConfig& config) {
 #ifndef ZD_PS5
         "&x=1280&y=720&lang=es&tv=1&clientType=native&devType=tv&os=atv";
 #else
-        "&x=1280&y=720&lang=pt&tv=1&clientType=native&devType=tv&os=atv";
+        "&x=1920&y=1080&lang=pt&tv=1&clientType=native&devType=tv&os=atv";
 #endif
     std::string error;
     log("gateway=" + gatewayHost_ + " queryLength=" +

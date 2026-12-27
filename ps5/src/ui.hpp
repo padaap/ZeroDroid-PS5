@@ -51,14 +51,20 @@ class UI {
         }
         return f;
     }
+    // Desenha as letras já na resolução real da tela, para não ampliar (e borrar).
     void text(int x,int y,int size,Color c,std::string str,int width=1150,bool bold=false) {
         if (str.empty()) return;
-        auto* f=font(size,bold);
+        float scale=1, unused=1;
+        SDL_RenderGetScale(r,&scale,&unused);
+        if (scale<=0) scale=1;
+        const int pixels=int(std::lround(size*scale));
+        const int limit=int(width*scale);
+        auto* f=font(pixels,bold);
         int w=0;
         if (TTF_SizeUTF8(f,str.c_str(),&w,nullptr)<0) return;
-        if (w>width) {
+        if (w>limit) {
             int n=0;
-            TTF_MeasureUTF8(f,str.c_str(),width-size,&w,&n);
+            TTF_MeasureUTF8(f,str.c_str(),limit-pixels,&w,&n);
             size_t pos=0;
             while(pos<str.size() && n>0) {
                 ++pos;
@@ -72,9 +78,11 @@ class UI {
         auto* surface=TTF_RenderUTF8_Blended(f,str.c_str(),col);
         if(!surface) return;
         auto* t=SDL_CreateTextureFromSurface(r,surface);
-        SDL_Rect d{x,y,surface->w,surface->h};
+        // posição alinhada a um pixel inteiro da tela
+        SDL_FRect d{std::round(x*scale)/scale,std::round(y*scale)/scale,
+                    surface->w/scale,surface->h/scale};
         SDL_FreeSurface(surface);
-        if (t) { SDL_RenderCopy(r,t,nullptr,&d); SDL_DestroyTexture(t); }
+        if (t) { SDL_RenderCopyF(r,t,nullptr,&d); SDL_DestroyTexture(t); }
     }
     void key(int x,int y,const std::string& name,const std::string& action) {
         if(name.size()==1) {
